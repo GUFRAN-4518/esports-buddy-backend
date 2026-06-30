@@ -34,7 +34,7 @@ export const deleteUserProfile = async (req, res) => {
     res.clearCookie('token', {
       httpOnly: true,
       secure: 'true',
-      sameSite: 'noen'
+      sameSite: 'none'
     });
     
     res.json({ message: 'Account permanently deleted' });
