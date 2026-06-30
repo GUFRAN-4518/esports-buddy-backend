@@ -98,3 +98,19 @@ export const logoutPlayer = (req, res) => {
   });
   res.json({ message: 'Logged out successfully' });
 };
+
+export const verifyEmail = async (req, res) => {
+  res.status(200).json({ message: 'Bypassed' });
+};
+
+export const requestPasswordReset = async (req, res) => {
+  return res.status(503).json({ 
+    message: 'Password reset is temporarily down for maintenance. Please check back later.' 
+  });
+};
+
+export const resetPasswordWithOtp = async (req, res) => {
+  return res.status(503).json({ 
+    message: 'Password reset is temporarily down for maintenance. Please check back later.' 
+  });
+};
