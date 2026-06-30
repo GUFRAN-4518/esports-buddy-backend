@@ -92,8 +92,8 @@ export const verifyEmail = async (req, res) => {
 
     res.cookie('token', token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      secure: 'true',
+      sameSite: 'none',
       maxAge: 30 * 24 * 60 * 60 * 1000
     });
 
@@ -127,8 +127,8 @@ export const loginPlayer = async (req, res) => {
 
     res.cookie('token', token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production', 
-      sameSite: 'strict',
+      secure: true, 
+      sameSite: 'none',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     });
 
@@ -149,8 +149,8 @@ export const loginPlayer = async (req, res) => {
 export const logoutPlayer = (req, res) => {
   res.clearCookie('token', {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict'
+    secure: 'true',
+    sameSite: 'none'
   });
   res.json({ message: 'Logged out successfully' });
 };
