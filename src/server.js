@@ -39,6 +39,9 @@ app.use('/api/posts', postRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/stats', statRoutes);
+app.get('/api/ping', (req, res) => {
+  res.status(200).json({ message: 'Server is awake!' });
+});
 
 const PORT = process.env.PORT || 5000;
 
