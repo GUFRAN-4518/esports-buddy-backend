@@ -3,6 +3,7 @@ import User from '../models/User.js';
 import Application from '../models/Application.js';
 import RecruitmentPost from '../models/RecruitmentPost.js';
 
+
 export const createTeam = async (req, res) => {
   try {
     const { name, logoUrl } = req.body;
@@ -23,7 +24,12 @@ export const createTeam = async (req, res) => {
     currentUser.team = team._id;
     await currentUser.save();
 
-    res.status(201).json(team);
+    const populatedTeam = await Team.findById(team._id)
+      .populate('roster', 'username inGameUid email primaryRole profiles')
+      .populate('captain', 'username profiles');
+
+    res.status(201).json(populatedTeam);
+    
   } catch (error) {
     if (error.code === 11000) {
       return res.status(400).json({ message: 'Team name already exists.' });
@@ -31,6 +37,8 @@ export const createTeam = async (req, res) => {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };
+
+
 
 export const removeTeamMember = async (req, res) => {
   try {
@@ -78,7 +86,6 @@ export const getTeams = async (req, res) => {
         { roster: { $in: [userId] } }
       ]
     })
-      // NEW: Added 'profiles' to the roster population
       .populate('roster', 'username inGameUid email primaryRole profiles')
       .populate('captain', 'username profiles');
 
@@ -138,6 +145,8 @@ export const deleteTeam = async (req, res) => {
       return res.status(403).json({ message: 'Not authorized to delete this team' });
     }
 
+    await RecruitmentPost.deleteMany({ team: team._id });
+
     await User.updateMany(
       { _id: { $in: team.roster } },
       { $set: { team: null } }
@@ -145,7 +154,7 @@ export const deleteTeam = async (req, res) => {
 
     await team.deleteOne();
 
-    res.json({ message: 'Team removed successfully' });
+    res.json({ message: 'Team and all related posts removed successfully' });
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
