@@ -104,7 +104,7 @@ export const updateApplicationStatus = async (req, res) => {
 
       const { GAME_CONFIG } = await import('../config/gameConfig.js');
       const gameRules = GAME_CONFIG[postGame]; 
-      const currentTeamSize = 1 + team.roster.length; 
+      const currentTeamSize = team.roster.length; 
       
       if (currentTeamSize >= gameRules.teamSize) {
         return res.status(400).json({ 
