@@ -26,12 +26,17 @@ connnectDB();
 
 const app = express();
 
+app.set('trust proxy', 1);
+
 app.use(cors({
     origin: ['http://localhost:5173','https://esports-buddy.vercel.app'],
     credentials: true
 }));
 app.use(express.json());
 app.use(cookieParser());
+app.get('/api/ping', (req, res) => {
+  res.status(200).json({ message: 'Server is awake!' });
+});
 app.use('/api', apiLimiter);
 app.use('/api/auth', authRoutes);
 app.use('/api/teams', teamRoutes);
@@ -39,9 +44,7 @@ app.use('/api/posts', postRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/stats', statRoutes);
-app.get('/api/ping', (req, res) => {
-  res.status(200).json({ message: 'Server is awake!' });
-});
+
 
 const PORT = process.env.PORT || 5000;
 
